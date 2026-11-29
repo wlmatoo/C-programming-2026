@@ -1,33 +1,43 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
-#define SIZE 100
+#define SIZE 10
+
+void printArray(int* start, int size)
+{
+    for (int i = 0; i < size; i++)
+        printf("%d ", *(start + i));
+    printf("\n");
+}
+
+void inputArray(int* start, int size)
+{
+    for (int i = 0; i < size; i++)
+        *(start + i) = rand() % 1000;
+}
+
+void copyArray(int* target, int* source, int size)
+{
+    for (int i = 0; i < size; i++) {
+        target[i] = *(source + i);
+    }
+}
 
 int main()
 {
-    int number[SIZE];
-    int most;
-    int temp;
+    int array1[SIZE] = { 0 };
+    int array2[SIZE] = { 0 };
+
     srand(time(NULL));
 
-    for (int i = 0; i < SIZE; i++) {
-        number[i] = (rand() % 10000) + 1;
-    }
+    inputArray(array1, SIZE);
+    copyArray(array2, array1, SIZE);
 
-    for (int i = 0; i < SIZE - 1; i++) {
-        most = i;
-        for (int j = i + 1; j < SIZE; j++) {
-            if (number[most] < number[j]) most = j;
-        }
-        temp = number[i];
-        number[i] = number[most];
-        number[most] = temp;
-    }
+    printf("array1 -->");
+    printArray(array1, SIZE);
 
-    for (int i = 0; i < SIZE; i++) {
-        printf("%5d\t", number[i]);
-        if ((i + 1) % 10 == 0) printf("\n");
-    }
+    printf("array2 -->");
+    printArray(array2, SIZE);
 
     return 0;
 }
